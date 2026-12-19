@@ -17,7 +17,7 @@ back to the script that produced it.
 
 The folders follow the order in which the analysis was done. Later folders supersede earlier ones
 where they overlap. Files are copied unchanged from the working directories, apart from two comments
-being shortened.
+being shortened and the luminosity column being dropped from the catalogue scripts (December 2026).
 
 | Folder | Content |
 |---|---|
@@ -28,7 +28,7 @@ being shortened.
 | `05_followup_tests/` | Injection–recovery and spurious-source tests, HI4PI column densities, Gaia matching radius, stellar APEC fits, Suzaku cross-match |
 | `06_radio_comparison/` | Radio–X-ray comparison on the ATCA+Parkes 1.4 GHz image (`radio_compare.py`, `run_radio_comparison.sh`) |
 | `07_mwa_comparison/` | The same comparison on the MWA 185 MHz image |
-| `08_final_statistics_v4/` | Final statistics and catalogue (version 4): selection, excluded area, mixture hardness ratios, W-stat checks, tables |
+| `08_final_statistics_v4/` | Final statistics and catalogue (version 4): selection, excluded area, mixture hardness ratios, W-stat checks, tables, and the final catalogue files (`final_catalogue_products.py`) |
 | `09_paper_figures/` | The figures of the paper in their final style (`aa_style.py`) |
 
 ### Figures and tables of the paper
@@ -43,7 +43,7 @@ being shortened.
 | Fig. 6 | `09_paper_figures/fig6_radio_hist.py`, numbers from `06_radio_comparison/` and `07_mwa_comparison/` |
 | Observation log, HR census | `01_reduction_detection_catalogue/make_tables.py`, `08_final_statistics_v4/hr_numbers_v4.py` |
 | Spectral fits | `08_final_statistics_v4/tab_spectra_v4.py` |
-| Catalogue | `01_reduction_detection_catalogue/make_published_catalog.py`, `08_final_statistics_v4/update_catalog_hr.py`, `catalog_metadata_v4b.py` |
+| Catalogue | `01_reduction_detection_catalogue/make_published_catalog.py`, `08_final_statistics_v4/update_catalog_hr.py`, `catalog_metadata_v4b.py`, `final_catalogue_products.py` (FITS, MRT and PDF, without the luminosity column), `01_reduction_detection_catalogue/make_catalog_pdf.py` |
 | Suzaku comparison (appendix) | `08_final_statistics_v4/tab_suzaku_v4.py` |
 
 ## Software

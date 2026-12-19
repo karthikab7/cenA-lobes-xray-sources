@@ -12,6 +12,13 @@ Final pass on the released Cen A catalogue before arXiv submission.
 3. tab_catalog_stub.tex (main-text excerpt) is regenerated from the same
    table, so the printed HR and Class match the ancillary files.
 
+The log L_X column (luminosity at d=3.8 Mpc) is EXCLUDED from the two
+publication-facing outputs -- the printed Table 3 (tab_catalog_stub.tex)
+and the machine-readable table (cena_catalog.mrt) -- following the A&A
+referee report on aa63485-26 (Dec 2026): quoting luminosities at the
+distance of Cen A is misleading when the sources are background/foreground.
+The column is RETAINED in the underlying analysis table cena_catalog.fits.
+
 Run:  python3 -W ignore scripts/finalize_anc_catalog.py
 """
 import numpy as np
@@ -97,6 +104,10 @@ def main():
     t.meta = {}
     t.write(f"{ANC}/cena_catalog.fits", overwrite=True)
     r2 = t.copy()
+    # Drop log L_X from the publication-facing MRT per the A&A referee (aa63485-26);
+    # it is kept in cena_catalog.fits above as an analysis quantity.
+    if "logLX" in r2.colnames:
+        r2.remove_column("logLX")
     for c in r2.colnames:
         if np.asarray(r2[c]).dtype.kind == "f":
             r2[c] = MaskedColumn(r2[c], mask=~np.isfinite(np.asarray(r2[c])))
@@ -114,20 +125,20 @@ def main():
                 f"Cen~A giant-lobe fields (first rows; full table of {N} sources "
                 "available at the CDS).}\n")
         f.write("\\label{tab:catalog}\n\\centering\n\\footnotesize\n")
-        f.write("\\begin{tabular}{rllrrrrrll}\n\\toprule\n")
+        f.write("\\begin{tabular}{rllrrrrll}\n\\toprule\n")
         f.write("ID & CXOU name & Field & RA & Dec & $N_{\\rm net}$ & HR & "
-                "$\\log L_{\\rm X}$ & Qual. & Class \\\\\n")
-        f.write(" & & & (deg) & (deg) & (ct) & & ($\\log$\\,erg\\,s$^{-1}$) & & "
+                "Qual. & Class \\\\\n")
+        f.write(" & & & (deg) & (deg) & (ct) & & & "
                 "\\\\\n\\midrule\n")
         for r in t[:8]:
             f.write(f"{r['ID']} & {r['CXOU']} & {r['Field']} & {r['RAdeg']:.5f} & "
                     f"{r['DEdeg']:.5f} & {r['NETb']:.0f} & {r['HR']:.2f} & "
-                    f"{r['logLX']:.2f} & {r['Qual']} & {r['Class']} \\\\\n")
+                    f"{r['Qual']} & {r['Class']} \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
         f.write("\\tablefoot{$N_{\\rm net}$ is the broad-band ($0.5$--$7$\\,keV) "
                 "net count; HR$=(H-S)/(H+S)$ with $S=0.5$--$2$ and $H=2$--$7$\\,keV "
                 "(posterior median, Sect.~\\ref{sec:detection} and "
-                "Appendix~\\ref{app:hr}); $\\log L_{\\rm X}$ assumes $d=3.8$\\,Mpc. "
+                "Appendix~\\ref{app:hr}). "
                 "Qual.\\ is the photometric quality flag (good/marginal; "
                 "Sect.~\\ref{sec:catalogue}). Class: AGN = WISE-selected "
                 "($W1-W2\\geq0.8$), star = Gaia~DR3 counterpart that is not a "
